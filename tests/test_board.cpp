@@ -1,6 +1,7 @@
 #include <iostream>
 #include "board.hpp"
 #include "player.hpp"
+#include "human_player.hpp"
 #include "token.hpp"
 #include "exceptions.hpp"
 using namespace std;
@@ -39,32 +40,39 @@ int main() {
     board.markSafe(8).markSafe(8);
     check(board.isSafe(8), "marking a cell twice is harmless");
 
+    // players are polymorphic (Player is abstract), so the Board gets an array of pointers
+    HumanPlayer red("A", RED), yellow("B", YELLOW);
+    Player* players[2] = { &red, &yellow };
+
     // capture on a normal cell
-    Player players[2] = { Player("A", RED), Player("B", YELLOW) };
-    players[0][0].leaveHome();
-    players[0][0].move(10);                  // red at cell 10
-    players[1][0].leaveHome();
-    players[1][0].move(36);                  // yellow: (26+36)%52 = 10
-    int n = board.checkCapture(players[1][0], players, 2);
+    red[0].leaveHome();
+    red[0].move(10);                         // red at cell 10
+    yellow[0].leaveHome();
+    yellow[0].move(36);                      // yellow: (26+36)%52 = 10
+    int n = board.checkCapture(yellow[0], players, 2);
     check(n == 1, "yellow captures red on cell 10");
-    check(players[0][0].getState() == TokenState::HOME, "captured token is back home");
+    check(red[0].getState() == TokenState::HOME, "captured token is back home");
 
     // no capture on a safe cell
-    players[0][1].leaveHome();
-    players[0][1].move(8);                   // red at cell 8 (safe)
-    players[1][1].leaveHome();
-    players[1][1].move(34);                  // yellow: (26+34)%52 = 8
-    n = board.checkCapture(players[1][1], players, 2);
+    red[1].leaveHome();
+    red[1].move(8);                          // red at cell 8 (safe)
+    yellow[1].leaveHome();
+    yellow[1].move(34);                      // yellow: (26+34)%52 = 8
+    n = board.checkCapture(yellow[1], players, 2);
     check(n == 0, "no capture on safe cell");
-    check(players[0][1].getState() == TokenState::ACTIVE, "token on safe cell survives");
+    check(red[1].getState() == TokenState::ACTIVE, "token on safe cell survives");
 
     // own tokens are never captured
-    players[0][2].leaveHome();
-    players[0][2].move(20);
-    players[0][3].leaveHome();
-    players[0][3].move(20);
-    n = board.checkCapture(players[0][3], players, 2);
+    red[2].leaveHome();
+    red[2].move(20);
+    red[3].leaveHome();
+    red[3].move(20);
+    n = board.checkCapture(red[3], players, 2);
     check(n == 0, "own colour is not captured");
+
+    // display accepts the same array of pointers (just make sure it runs)
+    const Player* const* shown = players;
+    board.display(shown, 2);
 
     return 0;
 }

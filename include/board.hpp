@@ -14,8 +14,8 @@ private:
     std::set<int> safeCells;      // CONCEPT: STL set (replaces bool safeCell[52])
     int startCells[4];   
 
-    std::string cellText(int cell, const Player players[], int numPlayers) const;
-    void drawTrack(const Player players[], int numPlayers) const;
+    std::string cellText(int cell, const Player* const players[], int numPlayers) const;
+    void drawTrack(const Player* const players[], int numPlayers) const;
 
 public:
     Board();                    
@@ -25,11 +25,12 @@ public:
     bool isSafe(int cell) const;
     int getStartCell(int colour) const;
 
-    int checkCapture(const Token& mover, Player players[], int numPlayers) const;
+    // players is an array of pointers (the Game keeps unique_ptr<Player>, polymorphic players)
+    int checkCapture(const Token& mover, Player* const players[], int numPlayers) const;
 
     void display() const;      
     void display(const Player& player) const;                    
-    void display(const Player players[], int numPlayers) const; 
+    void display(const Player* const players[], int numPlayers) const; 
 
     friend std::ostream& operator<<(std::ostream& out, const Board& board);
 };
