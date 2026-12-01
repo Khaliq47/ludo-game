@@ -74,6 +74,11 @@ void Button::setText(const std::string& text) {
     applyVisuals();
 }
 
+void Button::setStyle(ButtonStyle newStyle) {
+    style = newStyle;
+    applyVisuals();
+}
+
 void Button::setEnabled(bool value) {
     enabled = value;
     if (!enabled) { hovered = false; pressed = false; }

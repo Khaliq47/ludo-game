@@ -3,6 +3,9 @@
 
 #include <SFML/Graphics.hpp>
 
+// One place for every colour and size used by the GUI, so the whole
+// look can be changed by editing this file only.
+// Theme: "black and gold" with glassy water droplets.
 namespace Theme {
 
     // ---- background ----
@@ -34,6 +37,10 @@ namespace Theme {
     inline const sf::Color playerGreen  (67, 190, 110);
     inline const sf::Color playerYellow (250, 204, 21);
     inline const sf::Color playerBlue   (59, 130, 246);
+
+    // ---- window ----
+    const int windowWidth  = 1000;
+    const int windowHeight = 700;
 
     // ---- sizes ----
     const float radius      = 12.f;     // corner radius of buttons

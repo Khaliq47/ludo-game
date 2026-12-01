@@ -1,5 +1,6 @@
 #include "ui/theme.hpp"
 #include <algorithm>
+#include <filesystem>
 
 namespace Theme {
 
@@ -29,13 +30,14 @@ bool loadFonts(sf::Font& regular, sf::Font& bold) {
         "assets/arial.ttf"
     };
 
+    // only try files that exist, so a missing optional font does not print errors
     bool okRegular = false;
     for (const char* f : regularFiles) {
-        if (regular.openFromFile(f)) { okRegular = true; break; }
+        if (std::filesystem::exists(f) && regular.openFromFile(f)) { okRegular = true; break; }
     }
     bool okBold = false;
     for (const char* f : boldFiles) {
-        if (bold.openFromFile(f)) { okBold = true; break; }
+        if (std::filesystem::exists(f) && bold.openFromFile(f)) { okBold = true; break; }
     }
     return okRegular && okBold;
 }

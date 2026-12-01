@@ -6,6 +6,8 @@
 #include "ui/rounded_rect.hpp"
 #include "ui/theme.hpp"
 
+// CONCEPT: function pointer used as a callback.
+// The void* lets one callback function serve many buttons (pass anything you need).
 typedef void (*ButtonCallback)(void* userData);
 
 enum class ButtonStyle { PRIMARY, SECONDARY, DANGER };   // gold, dark glass, red
@@ -38,6 +40,7 @@ public:
            ButtonStyle style = ButtonStyle::PRIMARY);
 
     void setText(const std::string& text);
+    void setStyle(ButtonStyle newStyle);
     void setEnabled(bool value);
     bool isEnabled() const;
 
