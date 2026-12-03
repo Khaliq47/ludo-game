@@ -1,6 +1,5 @@
 #include "ruleset.hpp"
 
-// CONCEPT: static data member (one shared pointer for the whole program)
 const RuleSet* RuleSet::activeRules = nullptr;
 
 // CONCEPT: static member functions

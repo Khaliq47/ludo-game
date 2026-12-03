@@ -26,10 +26,10 @@ int findIndex(T arr[], int n, T value) {
 
 
 
-class Player; 
+class Player;
 
-int humanChoice(Player& p, int roll);   
-int botChoice(Player& p, int roll);     
+// console prompt for a human player (used by HumanPlayer and AssistedPlayer)
+int humanChoice(const Player& p, int roll);
 
 int readInt(const std::string& prompt, int low, int high);
 #endif

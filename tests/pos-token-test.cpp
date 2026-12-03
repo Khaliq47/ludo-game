@@ -1,6 +1,3 @@
-//move this file to the root of the folder then run:
-//g++ -std=c++17 -Wall -Wextra -Iinclude main_file.cpp src/position.cpp src/token.cpp -o test_game.exe
-//then run the exe file for the tests.
 #include <iostream>
 #include "position.hpp"
 #include "token.hpp"

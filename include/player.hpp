@@ -1,43 +1,45 @@
-#ifndef PLAYER_H
-#define PLAYER_H
+#ifndef PLAYER_HPP
+#define PLAYER_HPP
 
 #include <iostream>
 #include <string>
-#include "token.hpp" 
+#include "interfaces.hpp"
+#include "exceptions.hpp"
+#include "token.hpp"
+#include "types.hpp"
 
-class Player {
-private:
+class Player : public Printable, public Serializable {
+protected:
     std::string name;
-    int colour;                      
-    Token tokens[4];                 
+    int colour;
+    Token tokens[TOKENS_PER_PLAYER];
     int finishedCount;
-    int (*chooser)(Player&, int);    
 
 public:
-    Player();                                
-    Player(std::string name, int colour);
-    ~Player();
+    Player(const std::string& name, int colour);
+    virtual ~Player();                                 // virtual destructor
 
-    
-    Player& setChooser(int (*f)(Player&, int));
-    Player& setName(std::string name);
+    virtual int chooseToken(int roll) const = 0;       // index 0..3, or -1 if none can move
+    virtual std::string getTypeName() const = 0;       // "Human", "Bot", "Assisted" ...
+    virtual bool isBot() const;                        // default false
+    virtual int hint(int roll) const;                  // default -1 (no hint)
 
-    
-    Token& operator[](int i);
+    Token& operator[](int i);                          // throws InvalidInputException if i not 0..3
     const Token& operator[](int i) const;
 
-    
     bool hasWon() const;
     void tokenFinished();
-    bool canMove(int index, int roll) const;   
+    bool canMove(int index, int roll) const;
     bool canMoveAny(int roll) const;
-    int  chooseToken(int roll);                
 
-    
     std::string getName() const;
     int getColour() const;
     int getFinishedCount() const;
     std::string getColourName() const;
+
+    void print(std::ostream& out) const override;
+    void save(std::ostream& out) const override;
+    void load(std::istream& in) override;
 
     friend std::ostream& operator<<(std::ostream& out, const Player& p);
 };

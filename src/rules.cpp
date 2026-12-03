@@ -6,7 +6,6 @@ bool isValidRoll(int dice) {
     return dice >= 1 && dice <= 6;
 }
 
-// CONCEPT: these free functions now delegate to the active RuleSet (polymorphism)
 bool canLeaveHome(int dice) {
     return RuleSet::active().canLeaveHome(dice);
 }

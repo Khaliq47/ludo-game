@@ -20,13 +20,13 @@ int readInt(const string& prompt, int low, int high) {
     }
 }
 
-int humanChoice(Player& p, int roll) {
+int humanChoice(const Player& p, int roll) {
     if (!p.canMoveAny(roll)) return -1;
     int choice;
     while (true) {
         cout << p.getName() << ", move which token (1-4)? ";
         if (!(cin >> choice)) {
-            if (cin.eof()) return -1;
+            if (cin.eof()) exit(0);        // input closed: stop, like readInt (returning -1 would loop forever)
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
             cout << "Please enter a number from 1 to 4.\n";
@@ -42,21 +42,4 @@ int humanChoice(Player& p, int roll) {
         }
         return choice - 1;
     }
-}
-
-int botChoice(Player& p, int roll) {
-    if (!p.canMoveAny(roll)) return -1;
-    if (roll == 6) {
-        for (int i = 0; i < 4; i++)
-            if (p[i].getState() == TokenState::HOME && p.canMove(i, roll)) return i;
-    }
-    int best = -1, bestSteps = -1;
-    for (int i = 0; i < 4; i++) {
-        if (p[i].getState() == TokenState::ACTIVE && p.canMove(i, roll)
-            && p[i].getSteps() > bestSteps) {
-            best = i;
-            bestSteps = p[i].getSteps();
-        }
-    }
-    return best;
 }

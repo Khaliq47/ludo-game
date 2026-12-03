@@ -1,5 +1,3 @@
-// Tests for the GUI board layout. Needs only the SFML headers (no SFML libraries).
-// Build: g++ -std=c++17 -Wall -Wextra -Iinclude tests/test_layout.cpp src/ui/layout.cpp src/token.cpp src/position.cpp -o test_layout
 #include <cmath>
 #include <iostream>
 #include <set>
@@ -28,8 +26,7 @@ int main() {
     }
     check(seen.size() == 52, "52 distinct track cells");
 
-    // every cell touches the next one (including 51 -> 0); the only diagonal steps are
-    // the four inner corners of the cross (cells 4->5, 17->18, 30->31, 43->44)
+)
     bool touching = true;
     int diagonals = 0;
     for (int i = 0; i < TRACK_LENGTH; i++) {
@@ -53,7 +50,6 @@ int main() {
     check(near(lay.trackGrid(8),  {6.5f, 2.5f}),  "star cell 8 is column 6, row 2");
     check(near(lay.trackGrid(21), {12.5f, 6.5f}), "star cell 21 is column 12, row 6");
 
-    // no track cell sits inside the centre 3x3 block or on a home column
     bool clear = true;
     for (int i = 0; i < TRACK_LENGTH; i++) {
         sf::Vector2f p = lay.trackGrid(i);
