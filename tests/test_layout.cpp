@@ -26,7 +26,6 @@ int main() {
     }
     check(seen.size() == 52, "52 distinct track cells");
 
-)
     bool touching = true;
     int diagonals = 0;
     for (int i = 0; i < TRACK_LENGTH; i++) {
